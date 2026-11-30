@@ -3,6 +3,10 @@ Changelog
 
 X.Y.Z (DD-MM-YYYY)
 ------------------
+
+
+0.0.9 (30-11-2026)
+------------------
 * Stop the chunk manager importing the backend, which broke chunked xarray operations
   in any process with xarray-kat and katpoint 1.0 installed (#82), and cap ``katpoint<1`` (:pr:`83`)
 * Build with hatchling instead of uv_build (:pr:`85`)
