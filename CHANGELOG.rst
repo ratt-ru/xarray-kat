@@ -3,6 +3,8 @@ Changelog
 
 X.Y.Z (DD-MM-YYYY)
 ------------------
+* Stop the chunk manager importing the backend, which broke chunked xarray operations
+  in any process with xarray-kat and katpoint 1.0 installed (#82), and cap ``katpoint<1`` (:pr:`83`)
 * Build with hatchling instead of uv_build (:pr:`85`)
 * Require ``tensorstore>=0.1.87`` (:pr:`84`)
 * Remove redundant copies from the read path: decode chunks in place, write chunks straight into
