@@ -8,7 +8,8 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "katpoint>=0.10.2",
+    # The vendored katdal imports katpoint.is_iterable, which katpoint 1.0 removed
+    "katpoint >= 0.10, < 1",
     # katpoint 0.10.2 (latest release) calls np.row_stack in Target.uvw_basis,
     # which numpy 2.5.0 removed. Fixed upstream in ska-sa/katpoint 122f90d8
     # ("Replace deprecated row_stack with vstack"), but unreleased.

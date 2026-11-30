@@ -21,7 +21,7 @@ from xarray.core.types import T_Chunks, T_DuckArray, T_NormalizedChunks
 from xarray.namedarray._typing import _Chunks
 from xarray.namedarray.parallelcompat import ChunkManagerEntrypoint
 
-from xarray_kat.entrypoint import default_max_in_flight
+from xarray_kat.concurrency import default_max_in_flight
 from xarray_kat.utils import normalize_chunks
 from xarray_kat.utils.chunk_selection import chunk_ranges
 

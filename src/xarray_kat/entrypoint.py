@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import functools
 import inspect
 import os
 from types import FrameType
@@ -17,6 +16,7 @@ if TYPE_CHECKING:
   from io import BufferedIOBase
 
 
+from xarray_kat.concurrency import default_max_in_flight
 from xarray_kat.datatree_factory import DataTreeFactory
 from xarray_kat.katdal_types import TelstateDataProducts, TelstateDataSource
 from xarray_kat.xkat_types import UvwSignConventionType, VanVleckLiteralType
@@ -24,32 +24,6 @@ from xarray_kat.xkat_types import UvwSignConventionType, VanVleckLiteralType
 
 class KatStore(AbstractDataStore):
   """Store for reading from a MeerKAT data source"""
-
-
-#: Overrides tensorstore's default HTTP request concurrency
-HTTP_REQUEST_CONCURRENCY_ENV = "TENSORSTORE_HTTP_REQUEST_CONCURRENCY"
-#: tensorstore's documented default HTTP request concurrency
-DEFAULT_HTTP_REQUEST_CONCURRENCY = 32
-#: Chunk reads in flight per HTTP request in flight. Each chunk is read as
-#: three work items (visibilities, weights and flags) that all need its
-#: visibility chunk, while its flag and weight chunks usually span several
-#: visibility chunks (MeerKAT stores them in larger chunks), so three work
-#: items need about one request
-READS_PER_REQUEST = 3
-
-
-@functools.cache
-def default_max_in_flight() -> int:
-  """Enough chunk reads in flight to keep tensorstore's HTTP request
-  concurrency busy. Cached: tensorstore also reads the environment
-  variable only once."""
-  try:
-    concurrency = int(
-      os.environ.get(HTTP_REQUEST_CONCURRENCY_ENV, DEFAULT_HTTP_REQUEST_CONCURRENCY)
-    )
-  except ValueError:
-    concurrency = DEFAULT_HTTP_REQUEST_CONCURRENCY
-  return READS_PER_REQUEST * max(concurrency, 1)
 
 
 class KatEntryPoint(BackendEntrypoint):
