@@ -3,6 +3,7 @@ Changelog
 
 X.Y.Z (DD-MM-YYYY)
 ------------------
+* Build with hatchling instead of uv_build (:pr:`85`)
 * Require ``tensorstore>=0.1.87`` (:pr:`84`)
 * Remove redundant copies from the read path: decode chunks in place, write chunks straight into
   ``compute``'s results, skip the final visibility store without calibration, and scale weights
