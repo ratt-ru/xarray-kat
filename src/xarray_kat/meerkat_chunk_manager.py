@@ -18,12 +18,17 @@ from xarray.core.indexing import (
   integer_types,
 )
 from xarray.core.types import T_Chunks, T_DuckArray, T_NormalizedChunks
-from xarray.namedarray._typing import _Chunks
 from xarray.namedarray.parallelcompat import ChunkManagerEntrypoint
 
 from xarray_kat.concurrency import default_max_in_flight
 from xarray_kat.utils import normalize_chunks
 from xarray_kat.utils.chunk_selection import chunk_ranges
+
+try:
+  from xarray.namedarray._typing import _Chunks as Chunks
+except ImportError:
+  # xarray >= 2026.12.0 renamed _Chunks to Chunks
+  from xarray.namedarray._typing import Chunks
 
 
 def find_max_in_flight(array: Any) -> int | None:
@@ -231,7 +236,7 @@ class MeerKatChunkManager(ChunkManagerEntrypoint):
     return normalize_chunks(chunks, shape)
 
   def from_array(
-    self, data: T_DuckArray | npt.ArrayLike, chunks: _Chunks, **kw
+    self, data: T_DuckArray | npt.ArrayLike, chunks: Chunks, **kw
   ) -> MeerkatArray:
     return MeerkatArray(data, chunks)
 

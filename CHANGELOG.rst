@@ -3,6 +3,8 @@ Changelog
 
 X.Y.Z (DD-MM-YYYY)
 ------------------
+* Support xarray 2026.12.0, which renamed ``_Chunks`` to ``Chunks``, and use ``DataTree.dataset``
+  instead of the deprecated ``DataTree.ds`` (:pr:`NN`)
 
 
 0.0.9 (30-11-2026)
