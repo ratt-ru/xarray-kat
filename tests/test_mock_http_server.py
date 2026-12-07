@@ -179,7 +179,7 @@ class TestXarrayKatIntegration:
 
     # Get first dataset
     ds_name = list(dt.children.keys())[0]
-    ds = dt[ds_name].ds
+    ds = dt[ds_name].dataset
 
     # Check variables exist
     assert "VISIBILITY" in ds
@@ -224,7 +224,7 @@ class TestXarrayKatIntegration:
     )
 
     ds_name = list(dt.children.keys())[0]
-    ds = dt[ds_name].ds
+    ds = dt[ds_name].dataset
 
     assert isinstance(ds.VISIBILITY.data, MeerkatArray)
 
@@ -264,7 +264,7 @@ class TestXarrayKatIntegration:
     )
 
     ds_name = list(dt.children.keys())[0]
-    ds = dt[ds_name].ds
+    ds = dt[ds_name].dataset
 
     # Should have dask arrays
     import dask.array
@@ -301,7 +301,7 @@ class TestXarrayKatIntegration:
     )
 
     ds_name = list(dt.children.keys())[0]
-    ds = dt[ds_name].ds
+    ds = dt[ds_name].dataset
 
     # MeerKat arrays on the full-resolution dataset
     assert isinstance(ds.VISIBILITY.data, MeerkatArray)
@@ -370,7 +370,7 @@ class TestXarrayKatIntegration:
     # Each scan should have data
     for scan, child_name in enumerate(dt.children):
       scan_config = obs.scan_configs[scan]
-      ds = dt[child_name].ds
+      ds = dt[child_name].dataset
       assert len(scan_config["indices"]) == len(ds.time)
       assert np.all(scan_config["target_name"] == ds.field_name.data)
 
@@ -416,7 +416,7 @@ class TestXarrayKatIntegration:
       # Greedy scans can take up an extra dump
       prev_greedy = scan > 0 and obs.scan_configs[scan - 1]["state"] in is_greedy
 
-      ds = dt[child_name].ds
+      ds = dt[child_name].dataset
       assert len(scan_config["indices"]) + (-1 if prev_greedy else 0) == len(ds.time)
       assert np.all(scan_config["target_name"] == ds.field_name.data)
       assert "VISIBILITY" in ds
@@ -476,7 +476,7 @@ class TestXarrayKatIntegration:
     antenna_nodes = []
     for child_name in dt.children:
       ant_node = dt[f"{child_name}/antenna_xds"]
-      ant_ds = ant_node.ds
+      ant_ds = ant_node.dataset
 
       # Data variables
       assert set(ant_ds.data_vars) == {
@@ -555,7 +555,7 @@ class TestPytestFixtures:
     dt = xarray.open_datatree(full_url, engine="xarray-kat")
 
     ds_name = list(dt.children.keys())[0]
-    ds = dt[ds_name].ds
+    ds = dt[ds_name].dataset
 
     # Verify custom dimensions
     assert ds.sizes["time"] == 20
@@ -582,7 +582,7 @@ class TestPytestFixtures:
     all_states = set()
     for child_name in dt.children:
       # The description contains the scan state
-      description = dt[child_name].ds.attrs.get("description", "").lower()
+      description = dt[child_name].dataset.attrs.get("description", "").lower()
       if "track" in description:
         all_states.add("track")
       if "scan" in description:
@@ -640,7 +640,7 @@ class TestConvenienceFixture:
     dt = xarray.open_datatree(full_url, engine="xarray-kat")
 
     ds_name = list(dt.children.keys())[0]
-    ds = dt[ds_name].ds
+    ds = dt[ds_name].dataset
 
     # Verify custom dimensions
     assert ds.sizes["time"] == 20

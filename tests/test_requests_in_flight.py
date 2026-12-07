@@ -87,8 +87,8 @@ dt = xarray.open_datatree(
   sys.argv[1], engine="xarray-kat", chunked_array_type="xarray-kat", chunks={}
 )
 for node in dt.subtree:
-  if "VISIBILITY" in node.ds.data_vars:
-    node.ds[["VISIBILITY", "WEIGHT", "FLAG"]].load()
+  if "VISIBILITY" in node.dataset.data_vars:
+    node.dataset[["VISIBILITY", "WEIGHT", "FLAG"]].load()
 """
 
 
@@ -108,8 +108,8 @@ def open_scan(url, ntime=None, **kwargs):
   dt = xarray.open_datatree(
     url, engine="xarray-kat", chunked_array_type="xarray-kat", chunks={}, **kwargs
   )
-  [node] = [node for node in dt.subtree if "VISIBILITY" in node.ds.data_vars]
-  return node.ds[["VISIBILITY", "WEIGHT", "FLAG"]].isel(time=slice(0, ntime))
+  [node] = [node for node in dt.subtree if "VISIBILITY" in node.dataset.data_vars]
+  return node.dataset[["VISIBILITY", "WEIGHT", "FLAG"]].isel(time=slice(0, ntime))
 
 
 def test_max_in_flight_bounds_the_chunk_reads_in_flight(delayed_archive):
