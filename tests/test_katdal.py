@@ -51,7 +51,7 @@ class TestKatdal:
       )
 
     for key, node in dt.children.items():
-      scans = list(set(map(int, node.ds.scan_name.values)))
+      scans = list(set(map(int, node.dataset.scan_name.values)))
       ds.select(scans=scans)
       ntime = node.sizes["time"]
 

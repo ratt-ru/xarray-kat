@@ -24,8 +24,8 @@ def test_loading_visibilities_weights_and_flags_does_not_deadlock(mock_archive_s
         rdb_url, engine="xarray-kat", chunked_array_type="xarray-kat", chunks={}
       )
       for node in dt.subtree:
-        if "VISIBILITY" in node.ds.data_vars:
-          node.ds[["VISIBILITY", "WEIGHT", "FLAG"]].load()
+        if "VISIBILITY" in node.dataset.data_vars:
+          node.dataset[["VISIBILITY", "WEIGHT", "FLAG"]].load()
 
   reader = threading.Thread(target=load, daemon=True)
   reader.start()

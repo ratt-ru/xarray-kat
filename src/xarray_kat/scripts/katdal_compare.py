@@ -94,7 +94,7 @@ def compare_vs_katdal(args):
     print(f"Calibration parameters: {list(cal_params.corrections.keys())}")
 
   for path, node in dt.children.items():
-    scan = node.ds
+    scan = node.dataset
     print(
       f"Loading {path} of size {scan.nbytes / 1024.0**3:,.2f}GB "
       f"and shape {dict(scan.sizes)} "
