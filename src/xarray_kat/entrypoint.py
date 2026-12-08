@@ -94,7 +94,8 @@ class KatEntryPoint(BackendEntrypoint):
     """Open a MeerKAT observation as an :class:`xarray.DataTree`.
 
     Each scan whose state is in *scan_states* becomes a child node of the
-    returned tree, keyed by ``"<capture_block_id>_<stream_name>/<scan_index>"``.
+    returned tree, keyed by ``"<capture_block_id>_<stream_name>_<scan_index>"``,
+    with the scan index zero-padded to three digits.
     Every node exposes the MSv4-style data variables ``VISIBILITY``, ``WEIGHT``,
     ``FLAG``, and ``UVW``.
 

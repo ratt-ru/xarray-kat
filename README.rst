@@ -34,8 +34,10 @@ observation.
 
   dt = xarray.open_datatree(url, engine="xarray-kat", chunked_array_type="xarray-kat", chunks={})
 
-Each child node is keyed ``"<capture_block_id>_<stream_name>/<scan_index>"``
-and exposes the MSv4-style data variables:
+Each child node is keyed ``"<capture_block_id>_<stream_name>_<scan_index>"``,
+with the scan index zero-padded to three digits, e.g. ``"1234567890_sdp_l0_002"``.
+Scans excluded by ``scan_states`` leave gaps in the numbering.
+Each node exposes the MSv4-style data variables:
 
 - ``VISIBILITY`` — complex correlator data, shape ``(time, baseline_id, frequency, polarization)``
 - ``WEIGHT`` — per-sample weights, same shape as ``VISIBILITY``
