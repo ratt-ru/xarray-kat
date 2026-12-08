@@ -3,6 +3,8 @@ Changelog
 
 X.Y.Z (DD-MM-YYYY)
 ------------------
+* Add a contributor guide in ``AGENTS.md``, correct the documented DataTree node keys,
+  and merge the ``test`` dependency group into ``dev`` (:pr:`88`)
 * Support xarray 2026.12.0, which renamed ``_Chunks`` to ``Chunks``, and use ``DataTree.dataset``
   instead of the deprecated ``DataTree.ds`` (:pr:`87`)
 

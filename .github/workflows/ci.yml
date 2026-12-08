@@ -76,7 +76,7 @@ jobs:
       - name: Install xarray-kat
         run: |
           source .venv/bin/activate
-          pip install --group test .
+          pip install --group dev .
 
       - name: Test xarray-kat
         run: |
