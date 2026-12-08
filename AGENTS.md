@@ -56,16 +56,17 @@ All paths are under [`src/xarray_kat/`](src/xarray_kat).
 
 This package is managed by `uv`.
 
-- Install: `uv sync --group test`. The `numba` extra adds numba for users;
-  the `test` group already includes it.
-- Test: `uv run --group test py.test tests`. Tests in
+- Install: `uv sync`. The `dev` dependency group, which uv installs by
+  default, holds the test and development tools. The `numba` extra adds
+  numba for users; the `dev` group already includes it.
+- Test: `uv run py.test tests`. Tests in
   [test_basic.py](tests/test_basic.py) run against the real archive and are
   skipped unless a JWT token is filled in.
 - Pre-commit hooks (ruff, ruff-format, mypy and file hygiene) gate commits;
   run them before proposing a change as done:
-  `uv run --group dev pre-commit run -a`
+  `uv run pre-commit run -a`
 - Style: ruff with **2-space indent** and line length 88. Python 3.11 and up.
-- Versioning: tbump (`uv run --group dev tbump <new-version>`); never
+- Versioning: tbump (`uv run tbump <new-version>`); never
   hand-edit version strings.
 - [Changelog](CHANGELOG.rst): add an entry under the unreleased section
   with each PR.
